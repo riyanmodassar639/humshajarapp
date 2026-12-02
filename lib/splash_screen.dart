@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'home_screen.dart';
+import 'main_shell.dart';
 import 'app_theme.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -44,11 +44,11 @@ class _SplashScreenState extends State<SplashScreen> {
     await Future.delayed(const Duration(milliseconds: 800));
     if (!mounted) return;
 
-    // Navigate to Home
+    // Navigate to Main Shell
     Navigator.of(context).pushReplacement(
       PageRouteBuilder(
         transitionDuration: const Duration(milliseconds: 1000),
-        pageBuilder: (_, __, ___) => const HomeScreen(),
+        pageBuilder: (_, __, ___) => const MainShellScreen(),
         transitionsBuilder: (_, animation, __, child) {
           final slide = Tween<Offset>(begin: const Offset(0, 0.05), end: Offset.zero)
               .animate(CurvedAnimation(parent: animation, curve: Curves.easeOutCubic));
@@ -145,24 +145,29 @@ class _SplashScreenState extends State<SplashScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.paper,
-      body: Center(
-        child: AnimatedOpacity(
-          duration: const Duration(milliseconds: 800),
-          opacity: _isTransitioningOut ? 0.0 : 1.0,
-          child: Stack(
-            alignment: Alignment.center,
-            children: [
-              AnimatedOpacity(
-                duration: const Duration(milliseconds: 800),
-                opacity: _step == 1 ? 1.0 : 0.0,
-                child: _buildCoverView(),
+      body: SafeArea(
+        child: Center(
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: AnimatedOpacity(
+              duration: const Duration(milliseconds: 800),
+              opacity: _isTransitioningOut ? 0.0 : 1.0,
+              child: Stack(
+                alignment: Alignment.center,
+                children: [
+                  AnimatedOpacity(
+                    duration: const Duration(milliseconds: 800),
+                    opacity: _step == 1 ? 1.0 : 0.0,
+                    child: _buildCoverView(),
+                  ),
+                  AnimatedOpacity(
+                    duration: const Duration(milliseconds: 800),
+                    opacity: _step == 2 ? 1.0 : 0.0,
+                    child: _buildPoetView(),
+                  ),
+                ],
               ),
-              AnimatedOpacity(
-                duration: const Duration(milliseconds: 800),
-                opacity: _step == 2 ? 1.0 : 0.0,
-                child: _buildPoetView(),
-              ),
-            ],
+            ),
           ),
         ),
       ),

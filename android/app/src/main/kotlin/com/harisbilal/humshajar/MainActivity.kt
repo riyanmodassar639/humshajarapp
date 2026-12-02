@@ -1,4 +1,4 @@
-package com.harisbilal.humshajar.hum_shajar
+package com.harisbilal.humshajar
 
 import io.flutter.embedding.android.FlutterActivity
 

@@ -1,22 +1,16 @@
 # ہم شجر (Hum Shajar) — Store & Branding Assets
 
-This directory contains the official production assets for Play Store, App Store, and marketing:
+This directory contains the production branding assets for **Google Play Store**, **Apple App Store**, and **Launcher Icons** (simple `"ہم شجر"` Nastaleeq calligraphy in the app's Cream `#F9F6F0` & Deep Green `#2D5A46` theme):
 
 ### 1. Google Play Store
-- **File**: `play_store_512x512.png`
-- **Resolution**: 512 × 512 px
-- **Format**: 32-bit PNG (RGB)
-- **Max file size**: Under 1024 KB
-- **Usage**: Upload directly to Google Play Console under **Main store listing → App icon**.
+- **App Icon (512 × 512 px):** `play_store_512x512.png` (Cream theme)
+  *(Alternate Green-background variant also saved at `play_store_512x512_green.png`)*
+- **Feature Graphic (1024 × 500 px):** `feature_graphic_1024x500.png`
 
 ### 2. Apple App Store
-- **File**: `app_store_1024x1024.png`
-- **Resolution**: 1024 × 1024 px
-- **Format**: PNG, 72 dpi, RGB
-- **Usage**: Automatically bundled with iOS build (`ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png`), and can also be uploaded in App Store Connect under **App Store Icon**.
+- **App Store Icon (1024 × 1024 px):** `app_store_1024x1024.png`
 
-### 3. Application Launcher Icons (Generated & Ready)
-- **Android**: All mipmap folders in `android/app/src/main/res/mipmap-*/ic_launcher.png`
-- **iOS**: All device sizes in `ios/Runner/Assets.xcassets/AppIcon.appiconset/`
-- **Web**: Favicon and PWA icons in `web/favicon.png` and `web/icons/`
-- **Social Sharing (OpenGraph)**: `web/og-image.jpg` configured with meta tags for WhatsApp, Facebook, and Twitter link previews.
+### 3. Application Launcher Icons (Generated & Active)
+- **Android:** `android/app/src/main/res/mipmap-*/ic_launcher.png` + Adaptive Icon (`ic_launcher_foreground.png` over `#F9F6F0` background)
+- **iOS:** `ios/Runner/Assets.xcassets/AppIcon.appiconset/`
+- **Web:** `web/favicon.png` & `web/icons/`

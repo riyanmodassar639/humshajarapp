@@ -17,6 +17,7 @@ class HomeScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: AppColors.cream,
       body: SafeArea(
+        bottom: false,
         child: SizedBox.expand(
           child: FittedBox(
             fit: BoxFit.scaleDown,
