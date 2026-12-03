@@ -110,6 +110,7 @@ class _PoemScreenState extends State<PoemScreen> {
     final poem = widget.poem;
     final chapter = widget.chapter;
     final idx = widget.poemIndex;
+    final isForeword = poem.id == 'foreword_1' || chapter?.id == 'foreword';
     final hasPrev = chapter != null && idx != null && idx > 0;
     final hasNext =
         chapter != null && idx != null && idx < chapter.poems.length - 1;
@@ -153,11 +154,12 @@ class _PoemScreenState extends State<PoemScreen> {
                   );
                 },
               ),
-              IconButton(
-                tooltip: 'کلام کاپی کریں',
-                onPressed: _copyFullPoem,
-                icon: const Icon(Icons.copy_rounded, size: 20),
-              ),
+              if (!isForeword)
+                IconButton(
+                  tooltip: 'کلام کاپی کریں',
+                  onPressed: _copyFullPoem,
+                  icon: const Icon(Icons.copy_rounded, size: 20),
+                ),
               IconButton(
                 tooltip: 'چھوٹا حرف',
                 onPressed: () => _changeSize(-2),
@@ -222,7 +224,7 @@ class _PoemScreenState extends State<PoemScreen> {
                   _VerseBlock(
                     lines: poem.verses[i],
                     fontSize: _fontSize,
-                    onTap: () => _copyCouplet(poem.verses[i]),
+                    onTap: isForeword ? null : () => _copyCouplet(poem.verses[i]),
                   ),
                   if (i != poem.verses.length - 1) const SizedBox(height: 28),
                 ],
@@ -238,17 +240,19 @@ class _PoemScreenState extends State<PoemScreen> {
                     ),
                   ),
                 ],
-                const SizedBox(height: 36),
-                Center(
-                  child: Text(
-                    'کسی بھی شعر کو کاپی کرنے کے لیے اس پر ٹیپ کریں',
-                    style: TextStyle(
-                      fontFamily: kNastaleeqFont,
-                      fontSize: 14,
-                      color: AppColors.inkSoft.withValues(alpha: 0.75),
+                if (!isForeword) ...[
+                  const SizedBox(height: 36),
+                  Center(
+                    child: Text(
+                      'کسی بھی شعر کو کاپی کرنے کے لیے اس پر ٹیپ کریں',
+                      style: TextStyle(
+                        fontFamily: kNastaleeqFont,
+                        fontSize: 14,
+                        color: AppColors.inkSoft.withValues(alpha: 0.75),
+                      ),
                     ),
                   ),
-                ),
+                ],
                 if (hasPrev || hasNext) ...[
                   const SizedBox(height: 28),
                   const Divider(height: 1),
@@ -309,41 +313,45 @@ class _PoemScreenState extends State<PoemScreen> {
 class _VerseBlock extends StatelessWidget {
   final List<String> lines;
   final double fontSize;
-  final VoidCallback onTap;
+  final VoidCallback? onTap;
 
   const _VerseBlock({
     required this.lines,
     required this.fontSize,
-    required this.onTap,
+    this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
+    final content = Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+      child: Column(
+        children: [
+          for (final line in lines)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 4),
+              child: Text(
+                line,
+                textAlign: TextAlign.center,
+                style: AppTheme.verseText.copyWith(
+                  fontSize: fontSize,
+                  height: 1.9,
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+
+    if (onTap == null) return content;
+
     return Material(
       color: Colors.transparent,
       borderRadius: BorderRadius.circular(12),
       child: InkWell(
         borderRadius: BorderRadius.circular(12),
         onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
-          child: Column(
-            children: [
-              for (final line in lines)
-                Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 4),
-                  child: Text(
-                    line,
-                    textAlign: TextAlign.center,
-                    style: AppTheme.verseText.copyWith(
-                      fontSize: fontSize,
-                      height: 1.9,
-                    ),
-                  ),
-                ),
-            ],
-          ),
-        ),
+        child: content,
       ),
     );
   }

@@ -137,20 +137,22 @@ class PoemTile extends StatelessWidget {
                       const SizedBox(height: 10),
                       Row(
                         children: [
-                          Icon(
-                            Icons.format_list_bulleted,
-                            size: 14,
-                            color: AppColors.inkSoft.withValues(alpha: 0.6),
-                          ),
-                          const SizedBox(width: 4),
-                          Text(
-                            '${poem.verses.length} اشعار',
-                            style: const TextStyle(
-                              fontFamily: kNastaleeqFont,
-                              fontSize: 14,
-                              color: AppColors.inkSoft,
+                          if (poem.id != 'foreword_1') ...[
+                            Icon(
+                              Icons.format_list_bulleted,
+                              size: 14,
+                              color: AppColors.inkSoft.withValues(alpha: 0.6),
                             ),
-                          ),
+                            const SizedBox(width: 4),
+                            Text(
+                              '${poem.verses.length} اشعار',
+                              style: const TextStyle(
+                                fontFamily: kNastaleeqFont,
+                                fontSize: 14,
+                                color: AppColors.inkSoft,
+                              ),
+                            ),
+                          ],
                           const Spacer(),
                           ListenableBuilder(
                             listenable: AppState.instance,

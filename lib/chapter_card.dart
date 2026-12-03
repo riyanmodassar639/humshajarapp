@@ -48,15 +48,17 @@ class ChapterCard extends StatelessWidget {
                         height: 1.6,
                       ),
                     ),
-                    const SizedBox(height: 12),
-                    Text(
-                      '${chapter.poems.length} کلام',
-                      style: const TextStyle(
-                        fontFamily: kNastaleeqFont,
-                        fontSize: 16,
-                        color: AppColors.inkSoft,
+                    if (chapter.id != 'foreword') ...[
+                      const SizedBox(height: 12),
+                      Text(
+                        '${chapter.poems.length} کلام',
+                        style: const TextStyle(
+                          fontFamily: kNastaleeqFont,
+                          fontSize: 16,
+                          color: AppColors.inkSoft,
+                        ),
                       ),
-                    ),
+                    ],
                   ],
                 ),
               ),
