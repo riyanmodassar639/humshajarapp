@@ -48,8 +48,8 @@ void main() {
     expect(find.text('ریان مدثر'), findsOneWidget);
   });
 
-  test('Book data contains all 62 ghazals', () {
+  test('Book data contains all 61 ghazal chapter items (60 ghazals + 1 standalone couplet)', () {
     final ghazalChapter = bookChapters.firstWhere((c) => c.id == 'ghazal');
-    expect(ghazalChapter.poems.length, 62);
+    expect(ghazalChapter.poems.length, 61);
   });
 }
